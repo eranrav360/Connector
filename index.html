@@ -1,0 +1,619 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Function Words Practice - Interactive Exercise</title>
+    <link href="https://fonts.googleapis.com/css2?family=Merriweather:wght@400;700&family=Poppins:wght@400;600;700&display=swap" rel="stylesheet">
+    <style>
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+
+        :root {
+            --primary: #2c5f2d;
+            --secondary: #97bc62;
+            --accent: #e85d75;
+            --bg: #faf9f6;
+            --card: #ffffff;
+            --text: #2d3748;
+            --border: #cbd5e0;
+            --correct: #48bb78;
+            --incorrect: #f56565;
+        }
+
+        body {
+            font-family: 'Merriweather', serif;
+            background: var(--bg);
+            min-height: 100vh;
+            padding: 20px;
+            background-image: 
+                radial-gradient(circle at 10% 20%, rgba(151, 188, 98, 0.05) 0%, transparent 50%),
+                radial-gradient(circle at 90% 80%, rgba(232, 93, 117, 0.05) 0%, transparent 50%);
+        }
+
+        .container {
+            max-width: 1000px;
+            margin: 0 auto;
+        }
+
+        .header {
+            text-align: center;
+            margin-bottom: 40px;
+            padding-bottom: 30px;
+            border-bottom: 3px solid var(--primary);
+        }
+
+        h1 {
+            font-family: 'Poppins', sans-serif;
+            font-size: 2.5rem;
+            color: var(--primary);
+            margin-bottom: 10px;
+            font-weight: 700;
+        }
+
+        .subtitle {
+            font-family: 'Poppins', sans-serif;
+            color: #718096;
+            font-size: 1.1rem;
+            font-weight: 400;
+        }
+
+        .progress-section {
+            background: white;
+            padding: 25px;
+            border-radius: 15px;
+            box-shadow: 0 4px 20px rgba(0, 0, 0, 0.08);
+            margin-bottom: 30px;
+        }
+
+        .progress-bar-container {
+            width: 100%;
+            height: 30px;
+            background: #e2e8f0;
+            border-radius: 15px;
+            overflow: hidden;
+            margin-bottom: 15px;
+            position: relative;
+        }
+
+        .progress-bar {
+            height: 100%;
+            background: linear-gradient(90deg, var(--primary), var(--secondary));
+            transition: width 0.5s ease;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            color: white;
+            font-family: 'Poppins', sans-serif;
+            font-weight: 600;
+            font-size: 0.9rem;
+        }
+
+        .stats {
+            display: flex;
+            justify-content: space-around;
+            gap: 15px;
+        }
+
+        .stat {
+            text-align: center;
+            flex: 1;
+        }
+
+        .stat-value {
+            font-family: 'Poppins', sans-serif;
+            font-size: 2rem;
+            font-weight: 700;
+            color: var(--primary);
+        }
+
+        .stat-label {
+            font-family: 'Poppins', sans-serif;
+            font-size: 0.85rem;
+            color: #718096;
+            text-transform: uppercase;
+            letter-spacing: 1px;
+            margin-top: 5px;
+        }
+
+        .exercise-card {
+            background: var(--card);
+            border-radius: 15px;
+            padding: 30px;
+            margin-bottom: 25px;
+            box-shadow: 0 4px 15px rgba(0, 0, 0, 0.08);
+            transition: all 0.3s ease;
+        }
+
+        .exercise-card:hover {
+            box-shadow: 0 8px 25px rgba(0, 0, 0, 0.12);
+        }
+
+        .question-number {
+            font-family: 'Poppins', sans-serif;
+            color: var(--primary);
+            font-weight: 700;
+            font-size: 0.9rem;
+            margin-bottom: 15px;
+            text-transform: uppercase;
+            letter-spacing: 1px;
+        }
+
+        .sentence {
+            font-size: 1.15rem;
+            line-height: 1.8;
+            color: var(--text);
+            margin-bottom: 20px;
+        }
+
+        .blank {
+            display: inline-block;
+            min-width: 150px;
+            padding: 8px 15px;
+            margin: 0 5px;
+            border: 2px dashed var(--border);
+            border-radius: 8px;
+            background: #f7fafc;
+            text-align: center;
+            font-family: 'Poppins', sans-serif;
+            font-weight: 600;
+            color: var(--primary);
+            transition: all 0.3s ease;
+            cursor: pointer;
+        }
+
+        .blank:hover {
+            background: #edf2f7;
+            border-color: var(--secondary);
+        }
+
+        .blank.filled {
+            background: #e6f7ed;
+            border: 2px solid var(--secondary);
+        }
+
+        .blank.correct {
+            background: #c6f6d5;
+            border: 2px solid var(--correct);
+        }
+
+        .blank.incorrect {
+            background: #fed7d7;
+            border: 2px solid var(--incorrect);
+        }
+
+        .options {
+            display: flex;
+            gap: 12px;
+            flex-wrap: wrap;
+            justify-content: center;
+            margin-top: 20px;
+        }
+
+        .option {
+            font-family: 'Poppins', sans-serif;
+            padding: 12px 25px;
+            background: white;
+            border: 2px solid var(--border);
+            border-radius: 25px;
+            cursor: pointer;
+            transition: all 0.3s ease;
+            font-weight: 600;
+            color: var(--text);
+            user-select: none;
+        }
+
+        .option:hover {
+            background: var(--secondary);
+            color: white;
+            border-color: var(--secondary);
+            transform: translateY(-2px);
+            box-shadow: 0 4px 10px rgba(0, 0, 0, 0.1);
+        }
+
+        .option.selected {
+            background: var(--primary);
+            color: white;
+            border-color: var(--primary);
+        }
+
+        .option.disabled {
+            opacity: 0.4;
+            cursor: not-allowed;
+            pointer-events: none;
+        }
+
+        .check-btn {
+            font-family: 'Poppins', sans-serif;
+            background: var(--accent);
+            color: white;
+            border: none;
+            padding: 15px 40px;
+            border-radius: 30px;
+            font-size: 1rem;
+            font-weight: 700;
+            cursor: pointer;
+            transition: all 0.3s ease;
+            margin-top: 20px;
+            display: block;
+            margin-left: auto;
+            margin-right: auto;
+            text-transform: uppercase;
+            letter-spacing: 1px;
+        }
+
+        .check-btn:hover {
+            background: #d74463;
+            transform: translateY(-2px);
+            box-shadow: 0 6px 20px rgba(232, 93, 117, 0.3);
+        }
+
+        .check-btn:disabled {
+            opacity: 0.5;
+            cursor: not-allowed;
+        }
+
+        .feedback {
+            margin-top: 15px;
+            padding: 15px 20px;
+            border-radius: 10px;
+            font-family: 'Poppins', sans-serif;
+            font-weight: 600;
+            text-align: center;
+        }
+
+        .feedback.correct {
+            background: #c6f6d5;
+            color: #22543d;
+            border: 2px solid var(--correct);
+        }
+
+        .feedback.incorrect {
+            background: #fed7d7;
+            color: #742a2a;
+            border: 2px solid var(--incorrect);
+        }
+
+        .next-btn {
+            font-family: 'Poppins', sans-serif;
+            background: var(--primary);
+            color: white;
+            border: none;
+            padding: 15px 40px;
+            border-radius: 30px;
+            font-size: 1rem;
+            font-weight: 700;
+            cursor: pointer;
+            transition: all 0.3s ease;
+            margin-top: 15px;
+            text-transform: uppercase;
+            letter-spacing: 1px;
+        }
+
+        .next-btn:hover {
+            background: #1e4620;
+            transform: translateY(-2px);
+            box-shadow: 0 6px 20px rgba(44, 95, 45, 0.3);
+        }
+
+        .completion-screen {
+            background: white;
+            padding: 50px;
+            border-radius: 20px;
+            text-align: center;
+            box-shadow: 0 10px 40px rgba(0, 0, 0, 0.1);
+        }
+
+        .completion-title {
+            font-family: 'Poppins', sans-serif;
+            font-size: 2.5rem;
+            color: var(--primary);
+            margin-bottom: 20px;
+            font-weight: 700;
+        }
+
+        .final-score {
+            font-size: 4rem;
+            font-weight: 700;
+            color: var(--accent);
+            margin: 30px 0;
+        }
+
+        .restart-btn {
+            font-family: 'Poppins', sans-serif;
+            background: var(--primary);
+            color: white;
+            border: none;
+            padding: 18px 50px;
+            border-radius: 30px;
+            font-size: 1.1rem;
+            font-weight: 700;
+            cursor: pointer;
+            margin-top: 30px;
+            text-transform: uppercase;
+            letter-spacing: 1px;
+        }
+
+        .restart-btn:hover {
+            background: #1e4620;
+            transform: translateY(-2px);
+            box-shadow: 0 6px 20px rgba(44, 95, 45, 0.3);
+        }
+
+        @media (max-width: 768px) {
+            h1 {
+                font-size: 2rem;
+            }
+
+            .sentence {
+                font-size: 1rem;
+            }
+
+            .options {
+                flex-direction: column;
+            }
+
+            .option {
+                width: 100%;
+            }
+        }
+    </style>
+</head>
+<body>
+    <div class="container">
+        <div class="header">
+            <h1>🎯 Function Words Practice</h1>
+            <p class="subtitle">Complete the sentences with the correct connectors</p>
+        </div>
+
+        <div class="progress-section">
+            <div class="progress-bar-container">
+                <div class="progress-bar" id="progressBar">0%</div>
+            </div>
+            <div class="stats">
+                <div class="stat">
+                    <div class="stat-value" id="currentQuestion">1</div>
+                    <div class="stat-label">Question</div>
+                </div>
+                <div class="stat">
+                    <div class="stat-value" id="correctCount">0</div>
+                    <div class="stat-label">Correct</div>
+                </div>
+                <div class="stat">
+                    <div class="stat-value" id="incorrectCount">0</div>
+                    <div class="stat-label">Incorrect</div>
+                </div>
+            </div>
+        </div>
+
+        <div id="exerciseArea"></div>
+    </div>
+
+    <script>
+        const exercises = [
+            // Sequencing
+            { sentence: "_____, let me introduce myself.", correct: "First", options: ["First", "However", "Therefore", "Nevertheless"] },
+            { sentence: "We need _____ decide on the budget before we can proceed.", correct: "to begin with", options: ["to begin with", "consequently", "whereas", "moreover"] },
+            { sentence: "_____, I didn't understand the concept, but now it's clear.", correct: "Initially", options: ["Initially", "Therefore", "In contrast", "Besides"] },
+            { sentence: "Finish your homework, _____ you can watch TV.", correct: "then", options: ["then", "however", "although", "thus"] },
+            { sentence: "Complete the first chapter. _____, move on to chapter two.", correct: "Next", options: ["Next", "Nevertheless", "In other words", "As a result"] },
+            { sentence: "She studied hard for years and _____ became a doctor.", correct: "finally", options: ["finally", "whereas", "in contrast", "specifically"] },
+            { sentence: "The project took longer than expected, but _____ we succeeded.", correct: "eventually", options: ["eventually", "therefore", "moreover", "however"] },
+            { sentence: "Start with the basics. _____, we'll cover advanced topics.", correct: "Later", options: ["Later", "Consequently", "In addition", "Although"] },
+            { sentence: "We worked hard all week. _____, we finished the project on Friday.", correct: "In the end", options: ["In the end", "In contrast", "For example", "Whereas"] },
+            { sentence: "She was preparing dinner. _____, he was setting the table.", correct: "Meanwhile", options: ["Meanwhile", "Therefore", "In other words", "As a result"] },
+            
+            // Adding
+            { sentence: "The product is expensive. _____, it's very high quality.", correct: "Moreover", options: ["Moreover", "However", "Although", "In contrast"] },
+            { sentence: "She speaks French fluently. _____, she knows German and Spanish.", correct: "Furthermore", options: ["Furthermore", "Nevertheless", "Whereas", "Therefore"] },
+            { sentence: "The restaurant has great food. _____, the service is excellent.", correct: "In addition", options: ["In addition", "In contrast", "Despite", "Thus"] },
+            { sentence: "He's intelligent. He's _____ very hardworking.", correct: "also", options: ["also", "however", "whereas", "consequently"] },
+            { sentence: "The hotel offers free breakfast _____ free WiFi.", correct: "as well as", options: ["as well as", "in contrast to", "despite", "therefore"] },
+            { sentence: "She is _____ beautiful _____ intelligent.", correct: "not only... but also", options: ["not only... but also", "although... however", "whereas... nevertheless", "because... therefore"] },
+
+            // Contrast
+            { sentence: "The movie was long. _____, it was very entertaining.", correct: "However", options: ["However", "Therefore", "Moreover", "Thus"] },
+            { sentence: "_____ it was raining, we decided to go hiking.", correct: "Although", options: ["Although", "Therefore", "Furthermore", "Consequently"] },
+            { sentence: "_____ the weather was terrible, we had a great time.", correct: "Even though", options: ["Even though", "As a result", "In addition", "For instance"] },
+            { sentence: "Some people prefer tea. _____, others prefer coffee.", correct: "On the other hand", options: ["On the other hand", "Therefore", "Moreover", "Thus"] },
+            { sentence: "I love summer. _____, I can't stand the heat.", correct: "In contrast", options: ["In contrast", "Furthermore", "Consequently", "For example"] },
+            { sentence: "It was difficult. _____, we didn't give up.", correct: "Nevertheless", options: ["Nevertheless", "Therefore", "Moreover", "For instance"] },
+            { sentence: "I enjoy reading, _____ my brother prefers watching movies.", correct: "whereas", options: ["whereas", "therefore", "moreover", "consequently"] },
+
+            // Cause & Effect
+            { sentence: "She studied hard every day. _____, she passed the exam with high marks.", correct: "Therefore", options: ["Therefore", "However", "Moreover", "Although"] },
+            { sentence: "The company invested in new technology. _____, productivity increased significantly.", correct: "As a result", options: ["As a result", "In contrast", "Nevertheless", "For example"] },
+            { sentence: "He missed the bus. _____, he was late for the meeting.", correct: "Consequently", options: ["Consequently", "Moreover", "Although", "Whereas"] },
+            { sentence: "_____ it was snowing heavily, the school was closed.", correct: "Because", options: ["Because", "Moreover", "In addition", "Nevertheless"] },
+            { sentence: "_____ she had experience in marketing, she got the job quickly.", correct: "Since", options: ["Since", "However", "Furthermore", "In contrast"] },
+            { sentence: "The evidence was clear. _____, the verdict was obvious.", correct: "Thus", options: ["Thus", "Although", "Moreover", "Whereas"] },
+
+            // Clarifying
+            { sentence: "He's very busy; _____, he doesn't have time for hobbies.", correct: "in other words", options: ["in other words", "however", "moreover", "consequently"] },
+            { sentence: "The deadline is Friday; _____, you have three more days.", correct: "that is to say", options: ["that is to say", "nevertheless", "in contrast", "as a result"] },
+            { sentence: "There are many benefits, _____ better health and more energy.", correct: "for example", options: ["for example", "however", "therefore", "although"] },
+            { sentence: "Many cities are affected, _____ Paris, London, and New York.", correct: "for instance", options: ["for instance", "nevertheless", "consequently", "whereas"] },
+            { sentence: "_____, we need to focus on customer satisfaction above all else.", correct: "Specifically", options: ["Specifically", "However", "Therefore", "Although"] },
+            { sentence: "_____, imagine a world without pollution.", correct: "To illustrate", options: ["To illustrate", "Therefore", "However", "Moreover"] },
+
+            // Emphasis
+            { sentence: "_____, this is the most important point of the entire presentation.", correct: "Clearly", options: ["Clearly", "However", "For example", "In contrast"] },
+            { sentence: "This discovery will _____ change the field of medicine.", correct: "significantly", options: ["significantly", "nevertheless", "whereas", "for instance"] },
+            { sentence: "The results were, _____, better than we expected.", correct: "indeed", options: ["indeed", "however", "therefore", "although"] },
+            { sentence: "There are many concerns, but _____, safety is our priority.", correct: "above all", options: ["above all", "in contrast", "for example", "nevertheless"] },
+            { sentence: "I love all seasons, but I _____ enjoy autumn.", correct: "especially", options: ["especially", "however", "therefore", "whereas"] }
+        ];
+
+        let currentQuestion = 0;
+        let correctAnswers = 0;
+        let incorrectAnswers = 0;
+        let selectedAnswer = null;
+
+        function shuffleArray(array) {
+            const shuffled = [...array];
+            for (let i = shuffled.length - 1; i > 0; i--) {
+                const j = Math.floor(Math.random() * (i + 1));
+                [shuffled[i], shuffled[j]] = [shuffled[j], shuffled[i]];
+            }
+            return shuffled;
+        }
+
+        // Shuffle exercises once at start
+        const shuffledExercises = shuffleArray(exercises);
+
+        function updateProgress() {
+            const progress = ((currentQuestion) / shuffledExercises.length) * 100;
+            document.getElementById('progressBar').style.width = progress + '%';
+            document.getElementById('progressBar').textContent = Math.round(progress) + '%';
+            document.getElementById('currentQuestion').textContent = currentQuestion + 1;
+            document.getElementById('correctCount').textContent = correctAnswers;
+            document.getElementById('incorrectCount').textContent = incorrectAnswers;
+        }
+
+        function showQuestion() {
+            if (currentQuestion >= shuffledExercises.length) {
+                showCompletion();
+                return;
+            }
+
+            const exercise = shuffledExercises[currentQuestion];
+            selectedAnswer = null;
+
+            const exerciseArea = document.getElementById('exerciseArea');
+            const sentenceWithBlank = exercise.sentence.replace('_____', '<span class="blank" id="blank">_____</span>');
+
+            exerciseArea.innerHTML = `
+                <div class="exercise-card">
+                    <div class="question-number">Question ${currentQuestion + 1} of ${shuffledExercises.length}</div>
+                    <div class="sentence">${sentenceWithBlank}</div>
+                    <div class="options" id="optionsContainer"></div>
+                    <button class="check-btn" id="checkBtn" onclick="checkAnswer()" disabled>Check Answer</button>
+                    <div id="feedbackArea"></div>
+                </div>
+            `;
+
+            const optionsContainer = document.getElementById('optionsContainer');
+            const shuffledOptions = shuffleArray(exercise.options);
+            
+            shuffledOptions.forEach(option => {
+                const optionDiv = document.createElement('div');
+                optionDiv.className = 'option';
+                optionDiv.textContent = option;
+                optionDiv.onclick = () => selectOption(option, optionDiv);
+                optionsContainer.appendChild(optionDiv);
+            });
+
+            updateProgress();
+        }
+
+        function selectOption(answer, element) {
+            // Deselect all options
+            document.querySelectorAll('.option').forEach(opt => {
+                opt.classList.remove('selected');
+            });
+
+            // Select clicked option
+            element.classList.add('selected');
+            selectedAnswer = answer;
+
+            // Update blank
+            const blank = document.getElementById('blank');
+            blank.textContent = answer;
+            blank.classList.add('filled');
+
+            // Enable check button
+            document.getElementById('checkBtn').disabled = false;
+        }
+
+        function checkAnswer() {
+            const exercise = shuffledExercises[currentQuestion];
+            const blank = document.getElementById('blank');
+            const feedbackArea = document.getElementById('feedbackArea');
+            const checkBtn = document.getElementById('checkBtn');
+
+            // Disable all options
+            document.querySelectorAll('.option').forEach(opt => {
+                opt.classList.add('disabled');
+            });
+
+            checkBtn.style.display = 'none';
+
+            if (selectedAnswer === exercise.correct) {
+                blank.classList.add('correct');
+                correctAnswers++;
+                feedbackArea.innerHTML = `
+                    <div class="feedback correct">
+                        ✓ Correct! "${exercise.correct}" is the right answer.
+                    </div>
+                    <button class="next-btn" onclick="nextQuestion()">Next Question →</button>
+                `;
+            } else {
+                blank.classList.add('incorrect');
+                incorrectAnswers++;
+                feedbackArea.innerHTML = `
+                    <div class="feedback incorrect">
+                        ✗ Incorrect. The correct answer is "${exercise.correct}".
+                    </div>
+                    <button class="next-btn" onclick="nextQuestion()">Next Question →</button>
+                `;
+            }
+
+            updateProgress();
+        }
+
+        function nextQuestion() {
+            currentQuestion++;
+            showQuestion();
+        }
+
+        function showCompletion() {
+            const percentage = Math.round((correctAnswers / shuffledExercises.length) * 100);
+            const exerciseArea = document.getElementById('exerciseArea');
+
+            let message = '';
+            if (percentage >= 90) {
+                message = '🌟 Outstanding! You mastered the connectors!';
+            } else if (percentage >= 70) {
+                message = '👏 Great job! You have a good understanding!';
+            } else if (percentage >= 50) {
+                message = '👍 Good effort! Keep practicing!';
+            } else {
+                message = '📚 Keep studying! You\'ll improve with practice!';
+            }
+
+            exerciseArea.innerHTML = `
+                <div class="completion-screen">
+                    <div class="completion-title">🎉 Exercise Complete!</div>
+                    <div class="final-score">${percentage}%</div>
+                    <p style="font-family: 'Poppins', sans-serif; font-size: 1.2rem; color: #4a5568; margin: 20px 0;">
+                        ${message}
+                    </p>
+                    <div style="margin: 30px 0;">
+                        <p style="font-family: 'Poppins', sans-serif; font-size: 1.1rem; color: #2d3748;">
+                            <strong>Correct:</strong> ${correctAnswers} / ${shuffledExercises.length}
+                        </p>
+                        <p style="font-family: 'Poppins', sans-serif; font-size: 1.1rem; color: #2d3748;">
+                            <strong>Incorrect:</strong> ${incorrectAnswers} / ${shuffledExercises.length}
+                        </p>
+                    </div>
+                    <button class="restart-btn" onclick="restart()">Practice Again</button>
+                </div>
+            `;
+        }
+
+        function restart() {
+            currentQuestion = 0;
+            correctAnswers = 0;
+            incorrectAnswers = 0;
+            selectedAnswer = null;
+            showQuestion();
+        }
+
+        // Start the exercise
+        showQuestion();
+    </script>
+</body>
+</html>
